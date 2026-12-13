@@ -28,11 +28,6 @@ img{display:block;max-width:100%}
 <style>
 .side{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 10px 0 16px;padding:42px 30px 11px 6px;border-bottom:1px solid #111;background:var(--bg);z-index:5}
 .logo{font:900 32px/1 "Noto Sans KR","Nanum Gothic",sans-serif;color:#222;letter-spacing:-.2px;flex:none}
-.cates{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 18px;padding-bottom:3px}
-.cates button{background:none;border:0;padding:4px 0;font:300 15px/1 "Noto Sans KR",sans-serif;color:#a5a5a5;cursor:pointer;white-space:nowrap}
-.cates button.on{color:#111}
-.cates button:hover{color:#555}
-.cates.off{visibility:hidden}
 .menu{position:absolute;left:20px;top:calc(100% + 26px)}
 .menu a{display:block;font:700 15px/39px "Noto Sans KR",sans-serif;color:#3a3a3a;letter-spacing:.2px}
 .menu a.on,.menu a:hover{color:#000}
@@ -43,9 +38,6 @@ img{display:block;max-width:100%}
   .burger{display:grid;place-items:center;width:44px;height:44px;background:none;border:0;cursor:pointer;margin-right:-8px}
   .burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:#222;position:relative;content:""}
   .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
-  .cates{order:3;width:100%;justify-content:flex-start;gap:0 16px;padding:0}
-  .cates.off{display:none}
-  .cates button{font-size:14px;padding:10px 0}
   .menu{display:none;top:100%;left:-12px;right:-12px;background:var(--bg);border-bottom:1px solid #111;padding:6px 12px}
   .side.open .menu{display:block}
   .menu a{line-height:44px}
@@ -53,7 +45,6 @@ img{display:block;max-width:100%}
 </style>
 <header class="side" id="side">
   <a class="logo" href="#project">KIMTAEHO</a>
-  <div class="cates" id="cates"></div>
   <button class="burger" id="burger" aria-label="메뉴"><span></span></button>
   <nav class="menu" id="menu">
     <a href="#project" data-v="project">PROJECT</a>
@@ -159,14 +150,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const okPath=s=>typeof s==='string'&&/^[\w./-]+\.(jpe?g|png|webp|gif)$/i.test(s)&&!s.includes('..');
 const img=p=>okPath(p)?'img/'+p:'';
 const url=u=>{u=String(u||'').trim();if(/^\/[\w./%-]+$/.test(u)&&!u.includes('..'))return u;if(/^https:\/\/[^\s"'<>]+$/.test(u))return u;return ''};
-const CATS=['All','기획ㅣ설계ㅣ 시공','유지관리ㅣ 운영','통합'];
-let D={projects:[],about:[],contact:[]},cat='All',posts=[],postsReady=false,lbList=[],lbI=0;
+let D={projects:[],about:[],contact:[]},posts=[],postsReady=false,lbList=[],lbI=0;
 const md=s=>{const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?(+m[2])+'월 '+(+m[3])+'일':''};
 
-function renderCates(){$('cates').innerHTML=CATS.map(c=>'<button class="'+(c===cat?'on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('')}
 function renderGrid(){
-  renderCates();
-  $('pgrid').innerHTML=D.projects.filter(p=>cat==='All'||p.cat===cat).map(p=>'<a class="pitem" href="#project-'+esc(p.id)+'"><div class="pimg">'+(img(p.thumb)?'<img loading="lazy" alt="'+esc(p.title)+'" src="'+img(p.thumb)+'">':'')+'</div><div class="pcap">'+esc(p.title)+'</div></a>').join('');
+  $('pgrid').innerHTML=D.projects.map(p=>'<a class="pitem" href="#project-'+esc(p.id)+'"><div class="pimg">'+(img(p.thumb)?'<img loading="lazy" alt="'+esc(p.title)+'" src="'+img(p.thumb)+'">':'')+'</div><div class="pcap">'+esc(p.title)+'</div></a>').join('');
 }
 function textBlock(t,first){
   const s=String(t||'');
@@ -234,7 +222,6 @@ function show(){
   const top={detail:'project',post:'blog'}[v]||v;
   document.querySelectorAll('.menu a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===top));
   $('side').classList.remove('open');
-  $('cates').classList.toggle('off',v!=='project');
   if(v==='project')renderGrid();
   if(v==='detail')renderDetail(h.slice(8));
   if(v==='blog')renderBlog();
@@ -244,7 +231,6 @@ function show(){
 addEventListener('hashchange',show);
 
 $('burger').onclick=()=>$('side').classList.toggle('open');
-$('cates').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;renderGrid()}};
 for(const id of ['detail','post'])$(id).addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.go)location.hash=b.dataset.go;
