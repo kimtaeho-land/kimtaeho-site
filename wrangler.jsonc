@@ -5,5 +5,10 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public"
-  }
+  },
+  // 연결할 도메인 (Cloudflare가 배포할 때 자동으로 연결)
+  "routes": [
+    { "pattern": "kimtaeho.co.kr", "custom_domain": true },
+    { "pattern": "www.kimtaeho.co.kr", "custom_domain": true }
+  ]
 }
