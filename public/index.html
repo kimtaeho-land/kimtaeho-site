@@ -12,10 +12,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Noto+Sans+KR:wght@100;300;400;700;900&family=Roboto:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#000;--menu:#353535;--logo:#313131;--mute:#bbb;--foot:#979797;--line:#e5e5e5}
+:root{--f:"Helvetica Neue",Helvetica,Arial,"Noto Sans KR",sans-serif;color-scheme:light;--bg:#fff;--ink:#000;--menu:#353535;--logo:#313131;--mute:#bbb;--foot:#979797;--line:#e5e5e5}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg)}
-body{color:#4f4f4f;font:14px/1.5 "Noto Sans KR","Nanum Gothic",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{color:#4f4f4f;font:14px/1.5 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
 img{display:block;max-width:100%}
@@ -26,15 +26,18 @@ img{display:block;max-width:100%}
 <body>
 
 <style>
-.side{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 10px 0 16px;padding:42px 30px 11px 6px;border-bottom:1px solid #111;background:var(--bg);z-index:5}
-.logo{font:900 32px/1 "Noto Sans KR","Nanum Gothic",sans-serif;color:#222;letter-spacing:-.2px;flex:none}
-.menu{position:absolute;left:20px;top:calc(100% + 26px)}
-.menu a{display:block;font:700 15px/39px "Noto Sans KR",sans-serif;color:#3a3a3a;letter-spacing:.2px}
+.side{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 10px 0 16px;padding:40px 30px 10px 6px;border-bottom:1px solid #111;background:var(--bg);z-index:5}
+.logo{display:flex;flex-direction:column;gap:2px;color:#222;flex:none}
+.logo span{align-self:flex-start;white-space:nowrap}
+.logo .role{font:500 14px/1 var(--f);letter-spacing:0;color:#444}
+.logo .name{font:700 32px/1 var(--f);letter-spacing:-.2px}
+.menu{position:absolute;left:6px;top:calc(100% + 26px)}
+.menu a{display:block;font:700 15px/39px var(--f);color:#3a3a3a;letter-spacing:.2px}
 .menu a.on,.menu a:hover{color:#000}
 .burger{display:none}
 @media(max-width:767px){
   .side{flex-wrap:wrap;align-items:center;margin:0 12px;padding:16px 0 10px;gap:8px 12px}
-  .logo{font-size:24px}
+  .logo{gap:2px}.logo .name{font-size:24px}
   .burger{display:grid;place-items:center;width:44px;height:44px;background:none;border:0;cursor:pointer;margin-right:-8px}
   .burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:#222;position:relative;content:""}
   .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -44,7 +47,7 @@ img{display:block;max-width:100%}
 }
 </style>
 <header class="side" id="side">
-  <a class="logo" href="#project">KIMTAEHO</a>
+  <a class="logo" href="#project"><span class="name">KIMTAEHO</span><span class="role">Landscape Maintenance</span></a>
   <button class="burger" id="burger" aria-label="메뉴"><span></span></button>
   <nav class="menu" id="menu">
     <a href="#project" data-v="project">PROJECT</a>
@@ -57,7 +60,7 @@ img{display:block;max-width:100%}
 <style>
 .body{margin-left:218px;padding-right:39px;min-height:calc(100vh - 82px);display:flex;flex-direction:column}
 .view{display:none;flex:1}.view.on{display:block}
-.foot{text-align:right;padding:40px 0 30px;font:11px/1.5 Roboto,"Nanum Gothic",sans-serif;color:var(--foot);text-transform:uppercase}
+.foot{text-align:right;padding:40px 0 30px;font:11px/1.5 var(--f);color:var(--foot);text-transform:uppercase}
 @media(max-width:767px){.body{margin-left:0;padding:0 12px}.foot{text-align:center;padding:40px 0 24px}}
 </style>
 <div class="body">
@@ -68,7 +71,7 @@ img{display:block;max-width:100%}
 .pimg{aspect-ratio:258/281;overflow:hidden;background:#f3f3f3}
 .pimg img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
 .pitem:hover .pimg img{opacity:.85}
-.pcap{padding:6px 0 0 10px;text-align:right;font:400 12.5px/1.45 "Noto Sans KR",sans-serif;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcap{padding:6px 0 0 10px;text-align:right;font:400 12.5px/1.45 var(--f);color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1100px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:767px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:4px}.pcap{font-size:12px;padding-left:6px}}
 </style>
@@ -83,8 +86,8 @@ img{display:block;max-width:100%}
 .dnav div{display:flex;gap:6px}
 .dnav button{width:34px;height:34px;border-radius:50%;border:1px solid #ccc;background:#fff;cursor:pointer;display:grid;place-items:center;color:#666;font-size:14px;padding:0}
 .dnav button:hover{border-color:#888;color:#000}
-.dtext{padding:0 15px 30px;font:300 12px/18px "Noto Sans KR",sans-serif;color:#000;white-space:pre-wrap}
-.dtext .t{display:block;font:700 20px/1.5 "Noto Sans KR",sans-serif;margin-bottom:12px;white-space:normal}
+.dtext{padding:0 15px 30px;font:300 12px/18px var(--f);color:#000;white-space:pre-wrap}
+.dtext .t{display:block;font:700 20px/1.5 var(--f);margin-bottom:12px;white-space:normal}
 .dimgs{display:grid;gap:10px;padding:0 15px 30px}
 .dimgs.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dimgs.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -100,18 +103,18 @@ img{display:block;max-width:100%}
 <style>
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 20px;padding:24px 0 20px;max-width:1100px}
 .bcard{display:block;cursor:pointer}
-.bimg{aspect-ratio:4/3;overflow:hidden;background:#f3f3f3;display:grid;place-items:center;color:#aaa;font:900 26px/1 "Noto Sans KR",sans-serif}
+.bimg{aspect-ratio:4/3;overflow:hidden;background:#f3f3f3;display:grid;place-items:center;color:#aaa;font:900 26px/1 var(--f)}
 .bimg img{width:100%;height:100%;object-fit:cover}
-.bdate{font:700 11px/1.5 "Noto Sans KR",sans-serif;color:#000;margin-top:14px}
-.btitle{font:300 12px/18px "Noto Sans KR",sans-serif;color:#000;margin-top:6px}
-.bempty{grid-column:1/-1;font:300 12px/18px "Noto Sans KR",sans-serif;color:#888;padding:40px 0}
-.bmeta{display:flex;gap:16px;align-items:center;padding:0 15px 24px;font:300 12px/18px "Noto Sans KR",sans-serif;color:#888}
-.bmeta button{background:none;border:0;padding:10px 0;color:#3d6b3a;cursor:pointer;font:700 12px "Noto Sans KR",sans-serif}
-.bbody{padding:0 15px 30px;font:300 13px/22px "Noto Sans KR",sans-serif;color:#000}
+.bdate{font:700 11px/1.5 var(--f);color:#000;margin-top:14px}
+.btitle{font:300 12px/18px var(--f);color:#000;margin-top:6px}
+.bempty{grid-column:1/-1;font:300 12px/18px var(--f);color:#888;padding:40px 0}
+.bmeta{display:flex;gap:16px;align-items:center;padding:0 15px 24px;font:300 12px/18px var(--f);color:#888}
+.bmeta button{background:none;border:0;padding:10px 0;color:#3d6b3a;cursor:pointer;font:700 12px var(--f)}
+.bbody{padding:0 15px 30px;font:300 13px/22px var(--f);color:#000}
 .bbody p{margin:0 0 14px;white-space:pre-wrap}
-.bbody h3{font:700 14px/21px "Noto Sans KR",sans-serif;margin:26px 0 10px}
+.bbody h3{font:700 14px/21px var(--f);margin:26px 0 10px}
 .bbody img{width:100%;margin:20px 0}
-.bstatus{padding:0 30px;font:300 12px "Noto Sans KR",sans-serif;color:#888;min-height:0}
+.bstatus{padding:0 30px;font:300 12px var(--f);color:#888;min-height:0}
 @media(max-width:767px){.bgrid{padding:20px 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}
 </style>
 <section class="view" id="v-blog">
@@ -122,8 +125,8 @@ img{display:block;max-width:100%}
 
 <style>
 .info{max-width:700px;margin:0 auto;padding:30px 15px 20px}
-.info h4{font:700 14px/21px "Noto Sans KR",sans-serif;color:#000;margin:0 15px 18px}
-.info p{font:100 12px/18px "Noto Sans KR",sans-serif;color:#000;margin:0 15px 42px;white-space:pre-wrap}
+.info h4{font:700 14px/21px var(--f);color:#000;margin:0 15px 18px}
+.info p{font:100 12px/18px var(--f);color:#000;margin:0 15px 42px;white-space:pre-wrap}
 @media(max-width:767px){.info{padding-top:30px}.info p{font-weight:300}}
 </style>
 <section class="view" id="v-about"><div class="info" id="about"></div></section>
@@ -140,7 +143,7 @@ img{display:block;max-width:100%}
 .lb .x{top:10px;right:10px}.lb .pv{left:6px;top:50%;transform:translateY(-50%)}.lb .nx{right:6px;top:50%;transform:translateY(-50%)}
 .dlg{position:fixed;inset:0;background:rgb(0 0 0/.4);display:none;place-items:center;padding:16px;z-index:21}
 .dlg.on{display:grid}
-.dlg>div{background:#fff;padding:24px;max-width:340px;width:100%;display:grid;gap:16px;font:13px/1.6 "Noto Sans KR",sans-serif;color:#000}
+.dlg>div{background:#fff;padding:24px;max-width:340px;width:100%;display:grid;gap:16px;font:13px/1.6 var(--f);color:#000}
 </style>
 <div class="lb" id="lb"><img id="lbImg" alt=""><button class="x" id="lbX" aria-label="닫기">×</button><button class="pv" id="lbP" aria-label="이전">‹</button><button class="nx" id="lbN" aria-label="다음">›</button></div>
 <script>
@@ -242,6 +245,10 @@ $('lbP').onclick=e=>{e.stopPropagation();lbI=(lbI-1+lbList.length)%lbList.length
 $('lbN').onclick=e=>{e.stopPropagation();lbI=(lbI+1)%lbList.length;openLb()};
 $('lb').onclick=e=>{if(e.target===$('lb'))$('lb').classList.remove('on')};
 addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')$('lb').classList.remove('on');if(e.key==='ArrowLeft')$('lbP').click();if(e.key==='ArrowRight')$('lbN').click()});
+
+/* 분야 글씨를 이름(KIMTAEHO) 너비에 딱 맞춤 */
+function fitRole(){const n=document.querySelector('.logo .name'),r=document.querySelector('.logo .role');if(!n||!r)return;r.style.fontSize='';const w=r.getBoundingClientRect().width,base=parseFloat(getComputedStyle(r).fontSize);if(w>0)r.style.fontSize=(base*n.getBoundingClientRect().width/w).toFixed(2)+'px'}
+fitRole();if(document.fonts)document.fonts.ready.then(fitRole);addEventListener('resize',fitRole);
 
 show();
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;renderInfo('about',d.about||[]);renderInfo('contact',d.contact||[]);show()}).catch(()=>{$('pgrid').innerHTML='<div class="pcap">프로젝트를 불러오지 못했어요.</div>'});
