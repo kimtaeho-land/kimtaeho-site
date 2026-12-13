@@ -1,0 +1,8 @@
+# 예전 크리에이터링크 주소 → 새 사이트 화면
+/PROJECT/view/:id  /#project-:id  301
+/PROJECT           /#project      301
+/BLOG/view/*       /#blog         301
+/BLOG              /#blog         301
+/ABOUT             /#about        301
+/CONTACT           /#contact      301
+/config            /admin/        302
