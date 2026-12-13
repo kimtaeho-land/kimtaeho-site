@@ -60,8 +60,8 @@ img{display:block;max-width:100%}
 <style>
 .body{margin-left:218px;padding-right:39px;min-height:calc(100vh - 82px);display:flex;flex-direction:column}
 .view{display:none;flex:1}.view.on{display:block}
-.foot{text-align:right;padding:40px 0 30px;font:11px/1.5 var(--f);color:var(--foot);text-transform:uppercase}
-@media(max-width:767px){.body{margin-left:0;padding:0 12px}.foot{text-align:center;padding:40px 0 24px}}
+.body::after{content:"";display:block;flex:none;height:60px}
+@media(max-width:767px){.body{margin-left:0;padding:0 12px}}
 </style>
 <div class="body">
 
@@ -132,7 +132,6 @@ img{display:block;max-width:100%}
 <section class="view" id="v-about"><div class="info" id="about"></div></section>
 <section class="view" id="v-contact"><div class="info" id="contact"></div></section>
 
-<footer class="foot">Copyright information goes here © 2025&nbsp; All rights reserved.</footer>
 </div>
 
 <style>
