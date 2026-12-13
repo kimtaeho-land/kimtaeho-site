@@ -26,27 +26,34 @@ img{display:block;max-width:100%}
 <body>
 
 <style>
-.side{position:fixed;left:0;top:0;bottom:0;width:260px;background:var(--bg);z-index:5}
-.logo{display:block;padding:40px 30px 0;font:900 30px/1 "Noto Sans KR","Nanum Gothic",sans-serif;color:var(--logo);height:68px;letter-spacing:-.3px}
-.menu{margin-top:40px}
-.menu a{display:block;padding:0 30px;height:43px;line-height:43px;font:800 12px/43px "Nanum Gothic",sans-serif;color:var(--menu)}
+.side{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 10px 0 16px;padding:42px 30px 11px 6px;border-bottom:1px solid #111;background:var(--bg);z-index:5}
+.logo{font:900 32px/1 "Noto Sans KR","Nanum Gothic",sans-serif;color:#222;letter-spacing:-.2px;flex:none}
+.cates{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 18px;padding-bottom:3px}
+.cates button{background:none;border:0;padding:4px 0;font:300 15px/1 "Noto Sans KR",sans-serif;color:#a5a5a5;cursor:pointer;white-space:nowrap}
+.cates button.on{color:#111}
+.cates button:hover{color:#555}
+.cates.off{visibility:hidden}
+.menu{position:absolute;left:20px;top:calc(100% + 26px)}
+.menu a{display:block;font:700 15px/39px "Noto Sans KR",sans-serif;color:#3a3a3a;letter-spacing:.2px}
 .menu a.on,.menu a:hover{color:#000}
-.menu .write{display:none;color:#3d6b3a;margin-top:18px}
-.menu .write.show{display:block}
 .burger{display:none}
 @media(max-width:767px){
-  .side{position:sticky;bottom:auto;width:auto;height:60px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-  .logo{padding:0 16px;height:auto;font-size:22px}
-  .burger{display:grid;place-items:center;width:52px;height:52px;margin-right:4px;background:none;border:0;cursor:pointer}
-  .burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:#333;position:relative;content:""}
+  .side{flex-wrap:wrap;align-items:center;margin:0 12px;padding:16px 0 10px;gap:8px 12px}
+  .logo{font-size:24px}
+  .burger{display:grid;place-items:center;width:44px;height:44px;background:none;border:0;cursor:pointer;margin-right:-8px}
+  .burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:#222;position:relative;content:""}
   .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
-  .menu{display:none;position:absolute;top:60px;left:0;right:0;background:var(--bg);margin:0;border-bottom:1px solid var(--line);padding:6px 0}
+  .cates{order:3;width:100%;justify-content:flex-start;gap:0 16px;padding:0}
+  .cates.off{display:none}
+  .cates button{font-size:14px;padding:10px 0}
+  .menu{display:none;top:100%;left:-12px;right:-12px;background:var(--bg);border-bottom:1px solid #111;padding:6px 12px}
   .side.open .menu{display:block}
-  .menu a{padding:0 16px;height:44px;line-height:44px}
+  .menu a{line-height:44px}
 }
 </style>
 <header class="side" id="side">
   <a class="logo" href="#project">KIMTAEHO</a>
+  <div class="cates" id="cates"></div>
   <button class="burger" id="burger" aria-label="메뉴"><span></span></button>
   <nav class="menu" id="menu">
     <a href="#project" data-v="project">PROJECT</a>
@@ -57,35 +64,31 @@ img{display:block;max-width:100%}
 </header>
 
 <style>
-.body{margin-left:260px;min-height:100vh;display:flex;flex-direction:column}
+.body{margin-left:218px;padding-right:39px;min-height:calc(100vh - 82px);display:flex;flex-direction:column}
 .view{display:none;flex:1}.view.on{display:block}
-.foot{text-align:right;padding:40px 30px 30px;font:11px/1.5 Roboto,"Nanum Gothic",sans-serif;color:var(--foot);text-transform:uppercase}
-@media(max-width:767px){.body{margin-left:0}.foot{text-align:center;padding:40px 16px 24px}}
+.foot{text-align:right;padding:40px 0 30px;font:11px/1.5 Roboto,"Nanum Gothic",sans-serif;color:var(--foot);text-transform:uppercase}
+@media(max-width:767px){.body{margin-left:0;padding:0 12px}.foot{text-align:center;padding:40px 0 24px}}
 </style>
 <div class="body">
 
 <style>
-.cates{display:flex;flex-wrap:wrap;gap:0 15px;padding:42px 15px 0;height:80px;align-items:flex-start}
-.cates button{background:none;border:0;padding:3px 0;font:13px/13px "Nanum Gothic",sans-serif;color:var(--mute);cursor:pointer}
-.cates button.on{color:#111}
-.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.pitem{display:block;cursor:pointer;padding-bottom:20px}
-.pimg{aspect-ratio:187/206;overflow:hidden;background:#f3f3f3}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:6px}
+.pitem{display:block;cursor:pointer;padding-bottom:12px}
+.pimg{aspect-ratio:258/281;overflow:hidden;background:#f3f3f3}
 .pimg img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
 .pitem:hover .pimg img{opacity:.85}
-.pcap{padding:21px 15px 0;font:11px/1.5 "Nanum Gothic",sans-serif;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:991px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:767px){.cates{padding:20px 16px 0;height:auto;gap:6px 14px;margin-bottom:16px}.cates button{padding:10px 0}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pcap{padding:12px 10px 0}}
+.pcap{padding:6px 0 0 10px;text-align:right;font:400 12.5px/1.45 "Noto Sans KR",sans-serif;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1100px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:4px}.pcap{font-size:12px;padding-left:6px}}
 </style>
 <section class="view" id="v-project">
-  <div class="cates" id="cates"></div>
   <div class="pgrid" id="pgrid"></div>
 </section>
 
 <style>
-.detail{max-width:960px;margin:0 auto;padding:40px 15px 20px;position:relative}
+.detail{max-width:960px;margin:0 auto;padding:24px 15px 20px;position:relative}
 #post{max-width:700px}
-.dnav{position:absolute;right:-180px;top:14px;display:flex;gap:30px}
+.dnav{display:flex;justify-content:flex-end;gap:30px;margin:0 15px 20px}
 .dnav div{display:flex;gap:6px}
 .dnav button{width:34px;height:34px;border-radius:50%;border:1px solid #ccc;background:#fff;cursor:pointer;display:grid;place-items:center;color:#666;font-size:14px;padding:0}
 .dnav button:hover{border-color:#888;color:#000}
@@ -99,13 +102,12 @@ img{display:block;max-width:100%}
 .dimgs img{width:100%;height:100%;object-fit:cover}
 .dimgs.free button{aspect-ratio:auto;background:none}
 .dimgs.free img{height:auto}
-@media(max-width:1560px){.dnav{position:static;justify-content:flex-end;margin:0 15px 20px}}
 @media(max-width:767px){.detail{padding:20px 6px}.dimgs{gap:6px}.dimgs.c3,.dimgs.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="view" id="v-detail"><div class="detail" id="detail"></div></section>
 
 <style>
-.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 20px;padding:40px 30px 20px 30px;max-width:1100px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 20px;padding:24px 0 20px;max-width:1100px}
 .bcard{display:block;cursor:pointer}
 .bimg{aspect-ratio:4/3;overflow:hidden;background:#f3f3f3;display:grid;place-items:center;color:#aaa;font:900 26px/1 "Noto Sans KR",sans-serif}
 .bimg img{width:100%;height:100%;object-fit:cover}
@@ -119,7 +121,7 @@ img{display:block;max-width:100%}
 .bbody h3{font:700 14px/21px "Noto Sans KR",sans-serif;margin:26px 0 10px}
 .bbody img{width:100%;margin:20px 0}
 .bstatus{padding:0 30px;font:300 12px "Noto Sans KR",sans-serif;color:#888;min-height:0}
-@media(max-width:767px){.bgrid{padding:20px 16px;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}
+@media(max-width:767px){.bgrid{padding:20px 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}
 </style>
 <section class="view" id="v-blog">
   <div class="bgrid" id="bgrid"></div>
@@ -128,7 +130,7 @@ img{display:block;max-width:100%}
 <section class="view" id="v-post"><div class="detail" id="post"></div></section>
 
 <style>
-.info{max-width:700px;margin:0 auto;padding:72px 15px 20px}
+.info{max-width:700px;margin:0 auto;padding:30px 15px 20px}
 .info h4{font:700 14px/21px "Noto Sans KR",sans-serif;color:#000;margin:0 15px 18px}
 .info p{font:100 12px/18px "Noto Sans KR",sans-serif;color:#000;margin:0 15px 42px;white-space:pre-wrap}
 @media(max-width:767px){.info{padding-top:30px}.info p{font-weight:300}}
@@ -232,6 +234,7 @@ function show(){
   const top={detail:'project',post:'blog'}[v]||v;
   document.querySelectorAll('.menu a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===top));
   $('side').classList.remove('open');
+  $('cates').classList.toggle('off',v!=='project');
   if(v==='project')renderGrid();
   if(v==='detail')renderDetail(h.slice(8));
   if(v==='blog')renderBlog();
