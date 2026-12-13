@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조경가 김태호</title>
+<meta name="description" content="언젠가는 사람들에게 공간을 통해 평안함을 제공하고 싶다. 조경가 김태호의 여정을 기록합니다.">
+<meta property="og:title" content="조경가 김태호">
+<meta property="og:description" content="언젠가는 사람들에게 공간을 통해 평안함을 제공하고 싶다.">
+<meta property="og:image" content="/img/thumbs/5881816.jpg">
+<meta name="keywords" content="조경가, 정원사, 플랜테리어, 나무, 식물">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Noto+Sans+KR:wght@100;300;400;700;900&family=Roboto:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#000;--menu:#353535;--logo:#313131;--mute:#bbb;--foot:#979797;--line:#e5e5e5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:#4f4f4f;font:14px/1.5 "Noto Sans KR","Nanum Gothic",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid #888;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.side{position:fixed;left:0;top:0;bottom:0;width:260px;background:var(--bg);z-index:5}
+.logo{display:block;padding:40px 30px 0;font:900 30px/1 "Noto Sans KR","Nanum Gothic",sans-serif;color:var(--logo);height:68px;letter-spacing:-.3px}
+.menu{margin-top:40px}
+.menu a{display:block;padding:0 30px;height:43px;line-height:43px;font:800 12px/43px "Nanum Gothic",sans-serif;color:var(--menu)}
+.menu a.on,.menu a:hover{color:#000}
+.menu .write{display:none;color:#3d6b3a;margin-top:18px}
+.menu .write.show{display:block}
+.burger{display:none}
+@media(max-width:767px){
+  .side{position:sticky;bottom:auto;width:auto;height:60px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+  .logo{padding:0 16px;height:auto;font-size:22px}
+  .burger{display:grid;place-items:center;width:52px;height:52px;margin-right:4px;background:none;border:0;cursor:pointer}
+  .burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:#333;position:relative;content:""}
+  .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
+  .menu{display:none;position:absolute;top:60px;left:0;right:0;background:var(--bg);margin:0;border-bottom:1px solid var(--line);padding:6px 0}
+  .side.open .menu{display:block}
+  .menu a{padding:0 16px;height:44px;line-height:44px}
+}
+</style>
+<header class="side" id="side">
+  <a class="logo" href="#project">KIMTAEHO</a>
+  <button class="burger" id="burger" aria-label="메뉴"><span></span></button>
+  <nav class="menu" id="menu">
+    <a href="#project" data-v="project">PROJECT</a>
+    <a href="#blog" data-v="blog">BLOG</a>
+    <a href="#about" data-v="about">ABOUT</a>
+    <a href="#contact" data-v="contact">CONTACT</a>
+  </nav>
+</header>
+
+<style>
+.body{margin-left:260px;min-height:100vh;display:flex;flex-direction:column}
+.view{display:none;flex:1}.view.on{display:block}
+.foot{text-align:right;padding:40px 30px 30px;font:11px/1.5 Roboto,"Nanum Gothic",sans-serif;color:var(--foot);text-transform:uppercase}
+@media(max-width:767px){.body{margin-left:0}.foot{text-align:center;padding:40px 16px 24px}}
+</style>
+<div class="body">
+
+<style>
+.cates{display:flex;flex-wrap:wrap;gap:0 15px;padding:42px 15px 0;height:80px;align-items:flex-start}
+.cates button{background:none;border:0;padding:3px 0;font:13px/13px "Nanum Gothic",sans-serif;color:var(--mute);cursor:pointer}
+.cates button.on{color:#111}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pitem{display:block;cursor:pointer;padding-bottom:20px}
+.pimg{aspect-ratio:187/206;overflow:hidden;background:#f3f3f3}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.pitem:hover .pimg img{opacity:.85}
+.pcap{padding:21px 15px 0;font:11px/1.5 "Nanum Gothic",sans-serif;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:991px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767px){.cates{padding:20px 16px 0;height:auto;gap:6px 14px;margin-bottom:16px}.cates button{padding:10px 0}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pcap{padding:12px 10px 0}}
+</style>
+<section class="view" id="v-project">
+  <div class="cates" id="cates"></div>
+  <div class="pgrid" id="pgrid"></div>
+</section>
+
+<style>
+.detail{max-width:960px;margin:0 auto;padding:40px 15px 20px;position:relative}
+#post{max-width:700px}
+.dnav{position:absolute;right:-180px;top:14px;display:flex;gap:30px}
+.dnav div{display:flex;gap:6px}
+.dnav button{width:34px;height:34px;border-radius:50%;border:1px solid #ccc;background:#fff;cursor:pointer;display:grid;place-items:center;color:#666;font-size:14px;padding:0}
+.dnav button:hover{border-color:#888;color:#000}
+.dtext{padding:0 15px 30px;font:300 12px/18px "Noto Sans KR",sans-serif;color:#000;white-space:pre-wrap}
+.dtext .t{display:block;font:700 20px/1.5 "Noto Sans KR",sans-serif;margin-bottom:12px;white-space:normal}
+.dimgs{display:grid;gap:10px;padding:0 15px 30px}
+.dimgs.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dimgs.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dimgs.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dimgs button{padding:0;border:0;background:#f3f3f3;cursor:zoom-in;aspect-ratio:4/3;overflow:hidden}
+.dimgs img{width:100%;height:100%;object-fit:cover}
+.dimgs.free button{aspect-ratio:auto;background:none}
+.dimgs.free img{height:auto}
+@media(max-width:1560px){.dnav{position:static;justify-content:flex-end;margin:0 15px 20px}}
+@media(max-width:767px){.detail{padding:20px 6px}.dimgs{gap:6px}.dimgs.c3,.dimgs.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="view" id="v-detail"><div class="detail" id="detail"></div></section>
+
+<style>
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 20px;padding:40px 30px 20px 30px;max-width:1100px}
+.bcard{display:block;cursor:pointer}
+.bimg{aspect-ratio:4/3;overflow:hidden;background:#f3f3f3;display:grid;place-items:center;color:#aaa;font:900 26px/1 "Noto Sans KR",sans-serif}
+.bimg img{width:100%;height:100%;object-fit:cover}
+.bdate{font:700 11px/1.5 "Noto Sans KR",sans-serif;color:#000;margin-top:14px}
+.btitle{font:300 12px/18px "Noto Sans KR",sans-serif;color:#000;margin-top:6px}
+.bempty{grid-column:1/-1;font:300 12px/18px "Noto Sans KR",sans-serif;color:#888;padding:40px 0}
+.bmeta{display:flex;gap:16px;align-items:center;padding:0 15px 24px;font:300 12px/18px "Noto Sans KR",sans-serif;color:#888}
+.bmeta button{background:none;border:0;padding:10px 0;color:#3d6b3a;cursor:pointer;font:700 12px "Noto Sans KR",sans-serif}
+.bbody{padding:0 15px 30px;font:300 13px/22px "Noto Sans KR",sans-serif;color:#000}
+.bbody p{margin:0 0 14px;white-space:pre-wrap}
+.bbody h3{font:700 14px/21px "Noto Sans KR",sans-serif;margin:26px 0 10px}
+.bbody img{width:100%;margin:20px 0}
+.bstatus{padding:0 30px;font:300 12px "Noto Sans KR",sans-serif;color:#888;min-height:0}
+@media(max-width:767px){.bgrid{padding:20px 16px;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}
+</style>
+<section class="view" id="v-blog">
+  <div class="bgrid" id="bgrid"></div>
+  <p class="bstatus" id="bstatus"></p>
+</section>
+<section class="view" id="v-post"><div class="detail" id="post"></div></section>
+
+<style>
+.info{max-width:700px;margin:0 auto;padding:72px 15px 20px}
+.info h4{font:700 14px/21px "Noto Sans KR",sans-serif;color:#000;margin:0 15px 18px}
+.info p{font:100 12px/18px "Noto Sans KR",sans-serif;color:#000;margin:0 15px 42px;white-space:pre-wrap}
+@media(max-width:767px){.info{padding-top:30px}.info p{font-weight:300}}
+</style>
+<section class="view" id="v-about"><div class="info" id="about"></div></section>
+<section class="view" id="v-contact"><div class="info" id="contact"></div></section>
+
+<footer class="foot">Copyright information goes here © 2025&nbsp; All rights reserved.</footer>
+</div>
+
+<style>
+.lb{position:fixed;inset:0;background:rgb(0 0 0/.88);display:none;place-items:center;z-index:20;padding:20px}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:calc(100vh - 80px);object-fit:contain}
+.lb button{position:absolute;background:none;border:0;color:#fff;font-size:28px;width:56px;height:56px;cursor:pointer}
+.lb .x{top:10px;right:10px}.lb .pv{left:6px;top:50%;transform:translateY(-50%)}.lb .nx{right:6px;top:50%;transform:translateY(-50%)}
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.4);display:none;place-items:center;padding:16px;z-index:21}
+.dlg.on{display:grid}
+.dlg>div{background:#fff;padding:24px;max-width:340px;width:100%;display:grid;gap:16px;font:13px/1.6 "Noto Sans KR",sans-serif;color:#000}
+</style>
+<div class="lb" id="lb"><img id="lbImg" alt=""><button class="x" id="lbX" aria-label="닫기">×</button><button class="pv" id="lbP" aria-label="이전">‹</button><button class="nx" id="lbN" aria-label="다음">›</button></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okPath=s=>typeof s==='string'&&/^[\w./-]+\.(jpe?g|png|webp|gif)$/i.test(s)&&!s.includes('..');
+const img=p=>okPath(p)?'img/'+p:'';
+const url=u=>{u=String(u||'').trim();if(/^\/[\w./%-]+$/.test(u)&&!u.includes('..'))return u;if(/^https:\/\/[^\s"'<>]+$/.test(u))return u;return ''};
+const CATS=['All','기획ㅣ설계ㅣ 시공','유지관리ㅣ 운영','통합'];
+let D={projects:[],about:[],contact:[]},cat='All',posts=[],postsReady=false,lbList=[],lbI=0;
+const md=s=>{const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?(+m[2])+'월 '+(+m[3])+'일':''};
+
+function renderCates(){$('cates').innerHTML=CATS.map(c=>'<button class="'+(c===cat?'on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('')}
+function renderGrid(){
+  renderCates();
+  $('pgrid').innerHTML=D.projects.filter(p=>cat==='All'||p.cat===cat).map(p=>'<a class="pitem" href="#project-'+esc(p.id)+'"><div class="pimg">'+(img(p.thumb)?'<img loading="lazy" alt="'+esc(p.title)+'" src="'+img(p.thumb)+'">':'')+'</div><div class="pcap">'+esc(p.title)+'</div></a>').join('');
+}
+function textBlock(t,first){
+  const s=String(t||'');
+  if(!first)return '<div class="dtext">'+esc(s)+'</div>';
+  const i=s.indexOf('\n');const head=i<0?s:s.slice(0,i);const rest=i<0?'':s.slice(i+1).replace(/^\n+/,'');
+  return '<div class="dtext"><span class="t">'+esc(head)+'</span>'+esc(rest)+'</div>';
+}
+function navBtns(list,back,prev,next){
+  return '<div class="dnav"><div><button data-go="'+back+'" aria-label="목록">☷</button></div><div><button '+(prev?'data-go="'+esc(prev)+'"':'disabled')+' aria-label="이전">‹</button><button '+(next?'data-go="'+esc(next)+'"':'disabled')+' aria-label="다음">›</button></div></div>';
+}
+function renderDetail(id){
+  const i=D.projects.findIndex(p=>p.id===id);const p=D.projects[i];
+  if(!p){$('detail').innerHTML='<div class="dtext">'+(D.projects.length?'프로젝트를 찾을 수 없어요.':'불러오는 중…')+'</div>';return}
+  const prev=D.projects[i-1],next=D.projects[i+1];
+  lbList=[];let firstText=true;
+  const html=p.blocks.map(b=>{
+    if(b.t==='text'){const h=textBlock(b.text,firstText);firstText=false;return h}
+    const c=Math.min(4,Math.max(1,b.cols|0));
+    return '<div class="dimgs c'+c+(c===1?' free':'')+'">'+(b.src||[]).filter(okPath).map(s=>{lbList.push(img(s));return '<button data-lb="'+(lbList.length-1)+'"><img loading="lazy" alt="" src="'+img(s)+'"></button>'}).join('')+'</div>';
+  }).join('');
+  $('detail').innerHTML=navBtns(D.projects,'project',prev&&'project-'+prev.id,next&&'project-'+next.id)+html;
+}
+function renderInfo(el,blocks){
+  const out=[];for(let i=0;i<blocks.length;i+=2){const h=blocks[i],t=blocks[i+1];out.push('<h4>'+esc(h&&h.text)+'</h4><p>'+esc(t&&t.text||'')+'</p>')}
+  $(el).innerHTML=out.join('');
+}
+
+/* 블로그: 아주 작은 마크다운 변환 (문단, 소제목, 사진, 링크, 굵게, 줄바꿈) */
+function inline(s){
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>{const h=url(u.replace(/&amp;/g,'&'));return h?'<a href="'+esc(h)+'" target="_blank" rel="noopener" style="text-decoration:underline">'+t+'</a>':t})
+    .replace(/\n/g,'<br>');
+}
+function bodyHtml(t){
+  return String(t||'').replace(/\r/g,'').split(/\n{2,}/).map(b=>{
+    const s=b.trim();if(!s)return '';
+    const im=s.match(/^!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)$/);
+    if(im){const u=url(im[1]);return u?'<img loading="lazy" alt="" src="'+esc(u)+'">':''}
+    const h=s.match(/^#{1,4}\s+(.*)$/);
+    if(h)return '<h3>'+inline(h[1])+'</h3>';
+    return '<p>'+inline(s).replace(/!\[[^\]]*\]\(([^)\s]+)\)/g,(m,u)=>{const v=url(u.replace(/&amp;/g,'&'));return v?'</p><img loading="lazy" alt="" src="'+esc(v)+'"><p>':''})+'</p>';
+  }).join('');
+}
+function bthumb(p){const u=url(p.cover);return '<div class="bimg">'+(u?'<img loading="lazy" alt="" src="'+esc(u)+'">':esc(String(p.title||'·').trim().charAt(0)))+'</div>'}
+function renderBlog(){
+  $('bgrid').innerHTML=posts.map(p=>'<a class="bcard" href="#post-'+esc(p.id)+'">'+bthumb(p)+'<div class="bdate">'+esc(md(p.date))+'</div><div class="btitle">'+esc(p.title)+'</div></a>').join('')
+    ||(postsReady?'<div class="bempty">아직 글이 없어요.</div>':'');
+}
+function renderPost(id){
+  const p=posts.find(x=>x.id===id);
+  if(!p){$('post').innerHTML='<div class="dtext">'+(postsReady?'글을 찾을 수 없어요.':'불러오는 중…')+'</div>';return}
+  const i=posts.indexOf(p),newer=posts[i-1],older=posts[i+1];
+  const u=url(p.cover);
+  $('post').innerHTML=navBtns(posts,'blog',newer&&'post-'+newer.id,older&&'post-'+older.id)
+   +'<div class="dtext"><span class="t">'+esc(p.title)+'</span></div><div class="bmeta"><span>'+esc(String(p.date||'').replace(/-/g,'. '))+'</span></div>'
+   +'<div class="bbody">'+(u?'<img alt="" src="'+esc(u)+'">':'')+bodyHtml(p.body)+'</div>';
+}
+
+function show(){
+  const h=decodeURIComponent(location.hash.slice(1))||'project';let v=h;
+  if(h.startsWith('project-'))v='detail';else if(h.startsWith('post-'))v='post';
+  if(!['project','detail','blog','post','about','contact'].includes(v))v='project';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  const top={detail:'project',post:'blog'}[v]||v;
+  document.querySelectorAll('.menu a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===top));
+  $('side').classList.remove('open');
+  if(v==='project')renderGrid();
+  if(v==='detail')renderDetail(h.slice(8));
+  if(v==='blog')renderBlog();
+  if(v==='post')renderPost(h.slice(5));
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',show);
+
+$('burger').onclick=()=>$('side').classList.toggle('open');
+$('cates').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;renderGrid()}};
+for(const id of ['detail','post'])$(id).addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go)location.hash=b.dataset.go;
+  if(b.dataset.lb){lbI=+b.dataset.lb;openLb()}
+});
+function openLb(){$('lbImg').src=lbList[lbI];$('lb').classList.add('on')}
+$('lbX').onclick=()=>$('lb').classList.remove('on');
+$('lbP').onclick=e=>{e.stopPropagation();lbI=(lbI-1+lbList.length)%lbList.length;openLb()};
+$('lbN').onclick=e=>{e.stopPropagation();lbI=(lbI+1)%lbList.length;openLb()};
+$('lb').onclick=e=>{if(e.target===$('lb'))$('lb').classList.remove('on')};
+addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')$('lb').classList.remove('on');if(e.key==='ArrowLeft')$('lbP').click();if(e.key==='ArrowRight')$('lbN').click()});
+
+show();
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;renderInfo('about',d.about||[]);renderInfo('contact',d.contact||[]);show()}).catch(()=>{$('pgrid').innerHTML='<div class="pcap">프로젝트를 불러오지 못했어요.</div>'});
+fetch('posts.json',{cache:'no-cache'}).then(r=>r.json()).then(p=>{posts=Array.isArray(p)?p:[];postsReady=true;const h=location.hash.slice(1);if(h==='blog')renderBlog();else if(h.startsWith('post-'))renderPost(h.slice(5))}).catch(()=>{postsReady=true;$('bstatus').textContent='블로그 글을 불러오지 못했어요.';renderBlog()});
+}
+</script>
+</body>
+</html>

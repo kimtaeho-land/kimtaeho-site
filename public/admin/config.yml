@@ -1,0 +1,27 @@
+backend:
+  name: github
+  repo: kimtaeho-land/kimtaeho-site
+  branch: main
+
+site_url: https://kimtaeho.co.kr
+display_url: https://kimtaeho.co.kr
+
+media_folder: public/img/uploads
+public_folder: /img/uploads
+
+collections:
+  - name: posts
+    label: 블로그
+    label_singular: 글
+    folder: content/posts
+    format: json
+    extension: json
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}"
+    summary: "{{date}} · {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: 제목, name: title, widget: string }
+      - { label: 날짜, name: date, widget: datetime, type: date }
+      - { label: 대표 사진, name: cover, widget: image, required: false }
+      - { label: 본문, name: body, widget: markdown }
